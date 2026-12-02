@@ -1,0 +1,37 @@
+package discoverone;
+
+import java.lang.reflect.Constructor;
+
+public class MySingletonTest {
+
+	public static void main(String[] args) throws RuntimeException {
+
+//		MySingleton obj1=MySingleton.getSingletonInstance();
+//		MySingleton obj2=MySingleton.getSingletonInstance();
+
+		try
+		{
+			MySingletonClass instance1 = MySingletonClass.getSingletonInstance();
+			
+			Constructor<MySingletonClass> constructor =
+					MySingletonClass.class.getDeclaredConstructor();
+
+	        constructor.setAccessible(true); // Access private constructor
+
+	        MySingletonClass instance2 = constructor.newInstance();
+
+	        System.out.println(instance1);
+	        System.out.println(instance2);
+
+	        System.out.println("Are both objects same? "
+	                + (instance1 == instance2));
+		}
+		catch(Exception ex)
+		{
+			System.out.println(ex.getMessage());
+		}
+		
+		
+	}
+
+}
