@@ -17,7 +17,11 @@ public class MySingletonClass {
 		if(obj==null)
 		{
 			synchronized (MySingletonClass.class) {
-				obj=new MySingletonClass();
+				if(obj==null)
+				{
+					obj=new MySingletonClass();
+					System.out.println("Singleton object created..");
+				}
 			}
 		}
 		return obj;
